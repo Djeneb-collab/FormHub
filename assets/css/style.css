@@ -1,0 +1,1567 @@
+/* ==============================
+   🎨 Variables Globales
+   ============================== */
+:root {
+    --primary-color: #2A4B7C;
+    --secondary-color: #FF6B35;
+    --light-color: #f8f9fa;
+    --dark-color: #1a1a1a;
+    --text-color: #333;
+    --font-title: 'Montserrat', sans-serif;
+    --font-text: 'Open Sans', sans-serif;
+}
+
+/* ==============================
+   🌍 Global
+   ============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-text);
+    color: var(--text-color);
+    line-height: 1.6;
+    background: #fff;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-title);
+    color: var(--primary-color);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ==============================
+   🧭 HEADER & NAVBAR
+   ============================== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    z-index: 1000;
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+/* Effet header réduit au scroll */
+.site-header.scrolled {
+    padding: 8px 5%;
+   background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+/* Correction du main pour éviter que le contenu passe sous le header */
+main {
+    margin-top: 110px;
+}
+.site-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-header .logo img {
+    height: 70px;
+    transition: height 0.3s ease;
+}
+/* Réduction logo au scroll */
+.site-header.scrolled .logo img {
+    height: 55px;
+}
+
+
+.site-header .logo-text h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #1a1a1a;
+    font-family: var(--font-title);
+}
+
+.site-header .logo-text p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: #2A4B7C;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar ul li a {
+    position: relative;
+    text-decoration: none;
+    color: #1a1a1a;
+    font-weight: bold;
+    transition: color 0.3s, opacity 0.2s;
+}
+
+/* Animation soulignement */
+.navbar ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.navbar ul li a:hover::after,
+.navbar ul li a.active::after {
+    width: 100%;
+}
+
+/* Animation hover */
+.navbar ul li a:hover {
+    color: var(--secondary-color);
+    opacity: 0.9;
+}
+
+/* Bouton connexion */
+.btn-orange {
+    background: var(--secondary-color);
+    padding: 8px 18px;
+    border-radius: 6px;
+    color: #fff !important;
+    transition: 0.3s;
+}
+
+.btn-orange:hover {
+    background: #e65c2c;
+}
+
+/* ==============================
+   📱 RESPONSIVE BURGER MENU
+   ============================== */
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1200;
+    padding: 8px;
+}
+
+.burger span {
+    width: 28px;
+    height: 3px;
+    background: #FF6B35;
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+
+/* Animation burger actif */
+.burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+.burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Menu mobile */
+@media (max-width: 850px) {
+    .navbar ul {
+        position: fixed;
+        top: 90px;
+        right: -100%;
+        flex-direction: column;
+        background: white;
+        width: 250px;
+        padding: 25px 0;
+        gap: 25px;
+        box-shadow: -3px 0 10px rgba(0,0,0,0.1);
+        transition: right 0.3s ease;
+    }
+
+    .navbar ul.active {
+        right: 0;
+    }
+
+    .burger {
+        display: flex;
+    }
+}
+
+
+
+
+.burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+.burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+
+
+.btn-orange, .btn-primary {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-orange:active, .btn-primary:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .navbar ul {
+        display: none;
+        flex-direction: column;
+        background: #ffffff;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        width: 220px;
+        border-radius: 6px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        padding: 15px;
+          z-index: 999;
+    }
+
+    .navbar ul.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+        color: #2A4B7C;
+    }
+}
+
+/* ==============================
+   🖼️ Hero Section
+   ============================== */
+.hero {
+    background: url('../images/im.jpg') center/cover no-repeat;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+
+.hero p {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    color: #eee;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: var(--secondary-color);
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #e65c2c;
+}
+
+/* ==============================
+   📘 Section générique
+   ============================== */
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section.bg-light {
+    background: var(--light-color);
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+/* ==============================
+   📚 Cards (formations)
+   ============================== */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 300px;
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* ==============================
+   💬 Avis
+   ============================== */
+.avis-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.avis-card {
+    background: #fff;
+    border-left: 5px solid var(--secondary-color);
+    padding: 20px;
+    max-width: 400px;
+    font-style: italic;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card, .avis-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover, .avis-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* ==============================
+   📊 Tableaux (dashboards, avis…)
+   ============================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+table th {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+/* ==============================
+   📩 Formulaires
+   ============================== */
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+form button {
+    background: var(--secondary-color);
+    border: none;
+    padding: 10px 20px;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+form button:hover {
+    background: #e65c2c;
+}
+/* ==============================
+   📍 FOOTER
+   ============================== */
+.site-footer {
+    background: var(--dark-color);
+    color: #ccc;
+    padding: 40px 5% 20px;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.footer-brand h3 {
+    font-family: var(--font-title);
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.footer-contact h4,
+.footer-social h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.footer-social a {
+    color: #ccc;
+    margin: 0 5px;
+    text-decoration: none;
+    transition: color 0.3s;
+      font-size: 1.2rem;
+}
+
+.footer-social a:hover {
+    color: var(--secondary-color);
+    transform: scale(1.2);
+    transition: 0.3s;
+}
+
+.footer-bottom {
+    border-top: 1px solid #444;
+    padding-top: 10px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* ===== LOGIN PAGE ===== */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    background: linear-gradient(135deg, #2A4B7C, #FF6B35);
+    padding: 40px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    padding: 40px 30px;
+    text-align: center;
+    color: #fff;
+    animation: fadeInUp 0.7s ease;
+}
+
+.login-header img.login-logo {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+.login-header h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.login-header p {
+    font-size: 14px;
+    color: #eee;
+    margin-bottom: 25px;
+}
+
+.login-form .form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.login-form label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+    color: #fff;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    background: rgba(255,255,255,0.9);
+    transition: 0.3s;
+}
+
+.login-form input:focus {
+    outline: none;
+    background: #fff;
+    box-shadow: 0 0 0 2px #FF6B35;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: #FF6B35;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #e25c2d;
+    transform: translateY(-2px);
+}
+
+.error-message {
+    background: rgba(255, 0, 0, 0.1);
+    color: #ffdddd;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.login-footer {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.login-footer a {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* =====================================
+   DASHBOARD
+   ===================================== */
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.dashboard-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.dashboard-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2A4B7C; /* bleu charte */
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-card p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.dashboard-card .btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.dashboard-card .btn-primary {
+    background: #FF6B35; /* orange charte */
+    color: #fff;
+}
+
+.dashboard-card .btn-primary:hover {
+    background: #e55d2c;
+    transform: scale(1.05);
+}
+
+.dashboard-card .btn-secondary {
+    background: #2A4B7C; /* bleu charte */
+    color: #fff;
+}
+
+.dashboard-card .btn-secondary:hover {
+    background: #1e3558;
+    transform: scale(1.05);
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   FORMULAIRES (ajout utilisateur, formation, inscription)
+   ===================================== */
+
+.form-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: #2A4B7C; /* bleu charte */
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2A4B7C; /* bleu charte */
+    outline: none;
+}
+
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    background: #FF6B35; /* orange charte */
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+    background: #e55d2c;
+    transform: scale(1.03);
+}
+
+/* Messages de succès / erreur */
+.alert {
+    padding: 0.9rem 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    font-size: 0.95rem;
+}
+
+.alert-success {
+    background: #e6f9f0;
+    color: #2e7d4f;
+    border: 1px solid #bde5ce;
+}
+
+.alert-error {
+    background: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+}
+/* =====================================
+   CERTIFICATS & QR CODE
+   ===================================== */
+
+.certificat-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    background: #fff;
+    border: 2px solid #2A4B7C; /* bleu charte */
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.certificat-header {
+    margin-bottom: 1.5rem;
+}
+
+.certificat-header img {
+    max-height: 80px;
+    margin-bottom: 1rem;
+}
+
+.certificat-header h1 {
+    font-size: 2rem;
+    color: #2A4B7C;
+    margin-bottom: 0.5rem;
+}
+
+.certificat-body {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444;
+    margin: 1.5rem 0;
+}
+
+.certificat-body strong {
+    color: #FF6B35; /* orange charte */
+}
+
+.certificat-footer {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.certificat-footer .signature {
+    text-align: left;
+    font-style: italic;
+    color: #2A4B7C;
+}
+
+.certificat-footer .date {
+    text-align: right;
+    font-weight: 500;
+    color: #333;
+}
+
+.qr-code {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.qr-code img {
+    width: 120px;
+    height: 120px;
+    border: 3px solid #2A4B7C;
+    border-radius: 8px;
+    padding: 5px;
+    background: #fff;
+}
+/* =====================================
+   TABLEAUX (formations, participants, certificats émis)
+   ===================================== */
+
+.table-container {
+    margin: 2rem auto;
+    overflow-x: auto;
+    max-width: 1000px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 1.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+table thead {
+    background: #2A4B7C; /* bleu charte */
+    color: #fff;
+}
+
+table thead th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+table tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background 0.3s ease;
+}
+
+table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+table td {
+    padding: 0.9rem 1rem;
+}
+
+.action-btn {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    margin: 0 0.2rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-view {
+    background: #2A4B7C;
+}
+
+.btn-view:hover {
+    background: #1f3657;
+    transform: scale(1.05);
+}
+
+.btn-send {
+    background: #FF6B35;
+}
+
+.btn-send:hover {
+    background: #e55d2c;
+    transform: scale(1.05);
+}
+
+.btn-verify {
+    background: #28a745;
+}
+
+.btn-verify:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+.status-badge {
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+/* =====================================
+   VERIFICATION DES CERTIFICATS (verify.php)
+   ===================================== */
+
+.verify-container {
+    max-width: 600px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.verify-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #2A4B7C;
+}
+
+.verify-message {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.verify-success {
+    color: #155724;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.verify-error {
+    color: #721c24;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.verify-details {
+    margin-top: 1.5rem;
+    text-align: left;
+    font-size: 0.95rem;
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.verify-details strong {
+    color: #2A4B7C;
+}
+/* =====================================
+   RESPONSIVE DESIGN
+   ===================================== */
+
+/* Général : réduire marges/paddings sur petits écrans */
+@media (max-width: 992px) {
+    .dashboard-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .form-container,
+    form {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+
+    .table-container {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 1rem;
+    }
+
+    table thead {
+        display: none;
+    }
+
+    table, table tbody, table tr, table td {
+        display: block;
+        width: 100%;
+    }
+
+    table tr {
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #eee;
+    }
+
+    table td {
+        text-align: right;
+        padding: 0.7rem;
+        position: relative;
+    }
+
+    table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 50%;
+        padding-left: 1rem;
+        font-weight: 600;
+        color: #2A4B7C;
+        text-align: left;
+    }
+}
+
+/* ===========================
+   BURGER MENU
+=========================== */
+.burger {
+    display: none; /* caché en desktop */
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 9999;
+    padding: 8px;
+    background: #2A4B7C; /* Fond bleu FormHub */
+    border-radius: 8px;
+}
+
+.burger span {
+    width: 28px;
+    height: 3px;
+    background: #FF6B35; /* Orange FormHub */
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+
+/* Effet croix quand actif */
+.burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+.burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===========================
+   NAVBAR MOBILE
+=========================== */
+@media (max-width: 768px) {
+    .navbar ul {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        background: #2A4B7C; /* Fond bleu */
+        position: absolute;
+        top: 70px; /* en dessous du header */
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .navbar ul li a {
+        color: #fff; /* Texte blanc */
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .navbar ul li a:hover {
+        color: #FF6B35; /* Hover orange */
+    }
+
+    .navbar ul.active{
+        display: flex;
+          right: 0;
+    }
+
+    /* Affiche le burger uniquement en mobile */
+    .burger {
+        display: flex;
+    }
+}
+
+/* Animation douce */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#password-strength {
+    margin-top: 8px;
+    height: 8px;
+    width: 100%;
+    background: #eee;
+    border-radius: 5px;
+    position: relative;
+}
+
+#strength-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 5px;
+    transition: width 0.3s ease-in-out;
+}
+
+#strength-text {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Page Formations */
+.container-formations {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding-top: 40px;
+}
+
+.titre-page {
+    text-align: center;
+    font-size: 2.3rem;
+    color: #2A4B7C;
+    font-family: 'Montserrat';
+    margin-bottom: 5px;
+}
+
+.sous-titre {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+/* Barre de recherche */
+.search-bar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.search-bar input {
+    width: 300px;
+    padding: 10px 15px;
+    border-radius: 8px 0 0 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.search-bar button {
+    background: #FF6B35;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+/* Grille des formations */
+.grid-formations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Carte formation */
+.card-formation {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card-formation:hover {
+    transform: translateY(-5px);
+}
+
+/* Image */
+.card-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Contenu */
+.card-content {
+    padding: 15px;
+}
+
+.card-content h3 {
+    font-size: 1.2rem;
+    color: #2A4B7C;
+    margin-bottom: 8px;
+}
+
+.card-content .description {
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.tarif strong {
+    color: #FF6B35;
+}
+
+/* Boutons */
+.card-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-details {
+    background: #2A4B7C;
+    color: #fff;
+}
+
+.btn-inscription {
+    background: #FF6B35;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+
+.btn-inscription:hover {
+    background-color: #e45f2f;
+}
+
+.aucune-formation {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #777;
+    grid-column: 1 / -1;
+}
+
+
+/* 🌟 Section À propos - formaHub */
+.about-section {
+    background: linear-gradient(135deg, #f9fafc 0%, #eef3f9 100%);
+    padding: 80px 5%;
+    text-align: center;
+    position: relative;
+}
+
+.about-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    color: #2A4B7C;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.about-title span {
+    color: #FF6B35;
+}
+
+.about-intro {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto 50px;
+    line-height: 1.6;
+}
+
+/* 🧩 Cartes */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    padding: 25px;
+    width: 310px;
+    transition: all 0.4s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #FF6B35, #2A4B7C);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #2A4B7C;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ✨ Animation au survol */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.card:hover img {
+    transform: scale(1.05);
+    transition: 0.5s ease;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card {
+        width: 90%;
+    }
+}
+
+
+/* Page formation détails */
+.formation-details {
+    margin-top: 40px;
+    margin-bottom: 80px;
+}
+
+.formation-header h1 {
+    font-size: 32px;
+    color: var(--primary-color);
+}
+
+.formation-header .sous-titre {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.formation-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+}
+
+.formation-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.formation-info p {
+    margin-bottom: 15px;
+}
+
+.tarif {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.btn-inscription-large {
+    padding: 15px 30px;
+    background: var(--accent-color);
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-inscription-large:hover {
+    opacity: 0.9;
+}
+
+.btn-login-inscription {
+    padding: 12px 25px;
+    background: #2A4B7C;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.retour {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--accent-color);
+}
+
+.message.success {
+    color: green;
+}
+
+.message.error {
+    color: red;
+}
+
+@media(max-width: 850px) {
+    .formation-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.confirm-box {
+    max-width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.confirm-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.confirm-title {
+    font-size: 26px;
+    color: #2A4B7C;
+    font-weight: 700;
+}
+
+.confirm-sub {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.receipt-link {
+    display: inline-block;
+    background: #FF6B35;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.confirm-section-title {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.f-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.f-list li {
+    padding: 10px;
+    background: #f7f9fc;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.confirm-info {
+    color: #444;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.btn-primary-formahub {
+    background: #2A4B7C;
+    color: #fff;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+

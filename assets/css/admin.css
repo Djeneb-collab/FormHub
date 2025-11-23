@@ -1,0 +1,164 @@
+/* 🎨 Dashboard Admin - formaHub (version claire et lisible pour Word) */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #eef1f5;
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+/* 🧭 Conteneur principal */
+.dashboard-container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    border: 1px solid #dce3ec;
+}
+
+/* 🏷️ Titres */
+h2 {
+    color: #2A4B7C;
+    text-align: center;
+    font-weight: 700;
+}
+
+.welcome {
+    text-align: center;
+    margin-top: -5px;
+    margin-bottom: 35px;
+    font-size: 18px;
+    color: #555;
+}
+
+/* 🧩 Cartes d’action */
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    background: #fdfdfd;
+    border: 1px solid #dce3ec;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    flex: 1 1 300px;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #2A4B7C;
+    font-size: 18px;
+}
+
+.card p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* 🔘 Boutons */
+.btn-orange {
+    display: inline-block;
+    background-color: #FF6B35;
+    color: white;
+    padding: 10px 16px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-orange:hover {
+    background-color: #e25c2d;
+    transform: scale(1.03);
+}
+
+/* 🚪 Bouton de déconnexion */
+.logout-btn {
+    display: block;
+    width: fit-content;
+    margin: 40px auto 0;
+    text-decoration: none;
+    color: #2A4B7C;
+    font-weight: bold;
+    border: 1px solid #2A4B7C;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: #2A4B7C;
+    color: white;
+}
+
+/* 🕒 Table des dernières inscriptions */
+.recent-section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 40px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    border: 1px solid #dce3ec;
+}
+
+.recent-section h3 {
+    color: #2A4B7C;
+    margin-bottom: 15px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.recent-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.recent-table th {
+    background-color: #2A4B7C;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+.recent-table td {
+    padding: 10px;
+    border-bottom: 1px solid #e0e4ea;
+}
+
+.recent-table tr:hover {
+    background-color: #f7f9fc;
+}
+
+/* ✅ Pastilles de statut */
+.badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    color: white;
+}
+
+.badge-validé { background-color: #28a745; }
+.badge-refusé { background-color: #dc3545; }
+.badge-attente { background-color: #ff9800; }
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .dashboard-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
